@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario Interactivo Iplacex</title>
+    <style>
+        :root {
+            --color-primario: #0A2540; /* Azul Marino Iplacex */
+            --color-secundario: #0056B3; /* Azul Rey */
+            --color-correcto: #2E7D32; /* Verde Éxito */
+            --color-incorrecto: #C62828; /* Rojo Error */
+            --color-fondo: #F4F6F9; 
+            --color-tarjeta: #FFFFFF;
+            --color-texto: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        header {
+            background-color: var(--color-primario);
+            color: white;
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 { margin: 0; font-size: 24px; }
+        header p { margin: 5px 0 0 0; font-size: 14px; opacity: 0.9; }
+
+        .pregunta-card {
+            background-color: var(--color-tarjeta);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--color-secundario);
+        }
+
+        .numero-pregunta {
+            font-weight: bold;
+            color: var(--color-secundario);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .enunciado {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .opciones {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .opciones li {
+            padding: 12px 15px;
+            border: 1px solid #E0E0E0;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            background-color: #FAFAFA;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        /* Efecto hover antes de responder */
+        .pregunta-card:not(.respondida) .opciones li:hover {
+            background-color: #EDEFC4;
+            border-color: var(--color-secundario);
+        }
+
+        /* Bloquear clics una vez respondida */
+        .pregunta-card.respondida .opciones li {
+            cursor: not-allowed;
+        }
+
+        /* Estilos de validación automática */
+        .opciones li.elegida-correcta {
+            background-color: #E8F5E9 !important;
+            border-color: var(--color-correcto) !important;
+            color: var(--color-correcto);
+            font-weight: bold;
+        }
+
+        .opciones li.elegida-incorrecta {
+            background-color: #FFEBEE !important;
+            border-color: var(--color-incorrecto) !important;
+            color: var(--color-incorrecto);
+            font-weight: bold;
+        }
+
+        .opciones li.revelada-correcta {
+            background-color: #E8F5E9 !important;
+            border-color: var(--color-correcto) !important;
+            color: var(--color-correcto);
+            font-weight: bold;
+            border-style: dashed;
+        }
+
+        /* Mensaje de feedback inmediato */
+        .feedback-mensaje {
+            margin-top: 15px;
+            font-weight: bold;
+            display: none;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .pregunta-card.respondida .feedback-mensaje {
+            display: block;
+        }
+
+        .msg-bien { color: var(--color-correcto); background-color: #E8F5E9; }
+        .msg-mal { color: var(--color-incorrecto); background-color: #FFEBEE; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Evaluación Formativa Interactiva</h1>
+        <p>Selecciona una opción para verificar tu respuesta de forma inmediata</p>
+    </header>
+
+    <!-- Pregunta 1 -->
+    <div class="pregunta-card" id="p1">
+        <div class="numero-pregunta">Pregunta 1</div>
+        <div class="enunciado">Una empresa de delivery observa que sus clientes prefieren realizar pedidos mediante aplicaciones móviles en lugar de llamadas telefónicas. Frente a esta situación, el gerente decide capacitar al equipo en herramientas digitales y gestión de plataformas online. ¿Qué competencia está desarrollando principalmente la empresa?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, false)">A) Resistencia al cambio</li>
+            <li onclick="verificar(this, true)">B) Adaptabilidad y transformación digital</li>
+            <li onclick="verificar(this, false)">C) Dependencia tecnológica</li>
+            <li onclick="verificar(this, false)">D) Gestión financiera</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 2 -->
+    <div class="pregunta-card" id="p2">
+        <div class="numero-pregunta">Pregunta 2</div>
+        <div class="enunciado">Camila trabaja en una empresa y propone implementar sensores inteligentes para optimizar el consumo energético de las oficinas, logrando disminuir costos y mejorar la sostenibilidad. La acción de Camila corresponde a:</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, false)">A) Emprendimiento independiente</li>
+            <li onclick="verificar(this, false)">B) Trabajo operativo tradicional</li>
+            <li onclick="verificar(this, true)">C) Intraemprendimiento</li>
+            <li onclick="verificar(this, false)">D) Gestión administrativa básica</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 3 -->
+    <div class="pregunta-card" id="p3">
+        <div class="numero-pregunta">Pregunta 3</div>
+        <div class="enunciado">Felipe identifica que tiene dificultades para hablar en público y decide inscribirse en talleres de comunicación efectiva para mejorar sus presentaciones laborales. ¿Qué tipo de estrategia está aplicando Felipe?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, false)">A) Estrategia FO</li>
+            <li onclick="verificar(this, true)">B) Estrategia DO</li>
+            <li onclick="verificar(this, false)">C) Estrategia FA</li>
+            <li onclick="verificar(this, false)">D) Estrategia DA</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 4 -->
+    <div class="pregunta-card" id="p4">
+        <div class="numero-pregunta">Pregunta 4</div>
+        <div class="enunciado">Una emprendedora crea envases biodegradables para diferenciar sus productos frente a una alta competencia en el mercado. ¿Qué habilidad está utilizando principalmente?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, true)">A) Creatividad e innovación</li>
+            <li onclick="verificar(this, false)">B) Obsolescencia tecnológica</li>
+            <li onclick="verificar(this, false)">C) Automatización</li>
+            <li onclick="verificar(this, false)">D) Gestión burocrática</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 5 -->
+    <div class="pregunta-card" id="p5">
+        <div class="numero-pregunta">Pregunta 5</div>
+        <div class="enunciado">Un estudiante establece como meta: “Completar un curso de marketing digital en tres meses para mejorar mis competencias emprendedoras”. ¿Qué característica SMART se evidencia principalmente?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, false)">A) Medible</li>
+            <li onclick="verificar(this, true)">B) Temporal</li>
+            <li onclick="verificar(this, false)">C) Relevante</li>
+            <li onclick="verificar(this, false)">D) Específica</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 6 -->
+    <div class="pregunta-card" id="p6">
+        <div class="numero-pregunta">Pregunta 6</div>
+        <div class="enunciado">Daniela analiza sus fortalezas y detecta que posee liderazgo y creatividad para desarrollar proyectos innovadores. ¿A qué parte del FODA corresponde esta situación?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, false)">A) Amenazas</li>
+            <li onclick="verificar(this, false)">B) Oportunidades</li>
+            <li onclick="verificar(this, false)">C) Debilidades</li>
+            <li onclick="verificar(this, true)">D) Fortalezas</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 7 -->
+    <div class="pregunta-card" id="p7">
+        <div class="numero-pregunta">Pregunta 7</div>
+        <div class="enunciado">Una organización implementa metodologías ágiles para responder más rápido a las necesidades de sus clientes. ¿Qué beneficio busca principalmente?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, false)">A) Reducir la innovación</li>
+            <li onclick="verificar(this, true)">B) Mejorar productividad y eficiencia</li>
+            <li onclick="verificar(this, false)">C) Disminuir el trabajo colaborativo</li>
+            <li onclick="verificar(this, false)">D) Eliminar la planificación</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 8 -->
+    <div class="pregunta-card" id="p8">
+        <div class="numero-pregunta">Pregunta 8</div>
+        <div class="enunciado">Rodrigo detecta que existe una creciente demanda de alimentos saludables y decide crear una línea de snacks naturales. ¿Qué elemento del FODA representa esta situación?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, false)">A) Fortaleza</li>
+            <li onclick="verificar(this, false)">B) Debilidad</li>
+            <li onclick="verificar(this, true)">C) Oportunidad</li>
+            <li onclick="verificar(this, false)">D) Amenaza</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 9 -->
+    <div class="pregunta-card" id="p9">
+        <div class="numero-pregunta">Pregunta 9</div>
+        <div class="enunciado">Una profesional aprende análisis de datos para mantenerse vigente frente a los cambios tecnológicos de su industria. ¿Qué concepto refleja mejor esta situación?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, true)">A) Aprendizaje permanente</li>
+            <li onclick="verificar(this, false)">B) Dependencia organizacional</li>
+            <li onclick="verificar(this, false)">C) Resistencia al cambio</li>
+            <li onclick="verificar(this, false)">D) Gestión tradicional</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+    <!-- Pregunta 10 -->
+    <div class="pregunta-card" id="p10">
+        <div class="numero-pregunta">Pregunta 10</div>
+        <div class="enunciado">Una empresa enfrenta un aumento en el costo de materias primas y decide diversificar sus proveedores. ¿Qué tipo de estrategia FODA aplica?</div>
+        <ul class="opciones">
+            <li onclick="verificar(this, false)">A) FO</li>
+            <li onclick="verificar(this, false)">B) DO</li>
+            <li onclick="verificar(this, false)">C) FA</li>
+            <li onclick="verificar(this, true)">D) DA</li>
+        </ul>
+        <div class="feedback-mensaje"></div>
+    </div>
+
+</div>
+
+<script>
+function verificar(elemento, esCorrecto) {
+    // Encontrar la tarjeta contenedora de la pregunta
+    const tarjeta = elemento.closest('.pregunta-card');
+    
+    // Si ya fue respondida, no hacer nada
+    if (tarjeta.classList.contains('respondida')) return;
+    
+    // Marcar la tarjeta como respondida para bloquear nuevos intentos
+    tarjeta.classList.add('respondida');
+    
+    const contenedorMensaje = tarjeta.querySelector('.feedback-mensaje');
+    const todasLasOpciones = tarjeta.querySelectorAll('.opciones li');
+    
+    if (esCorrecto) {
+        elemento.classList.add('elegida-correcta');
+        contenedorMensaje.innerHTML = "✓ ¡Correcto! Has seleccionado la opción indicada.";
+        contenedorMensaje.classList.add('msg-bien');
+    } else {
+        elemento.classList.add('elegida-incorrecta');
+        contenedorMensaje.innerHTML = "✗ Incorrecto. Revisa la opción correcta destacada en la pregunta.";
+        contenedorMensaje.classList.add('msg-mal');
+        
+        // Buscar y destacar la alternativa que sí era correcta de forma sutil
+        todasLasOpciones.forEach(opcion => {
+            // Evaluamos mediante el atributo onclick si contenía el indicador "true"
+            if (opcion.getAttribute('onclick').includes('true')) {
+                opcion.classList.add('revelada-correcta');
+            }
+        });
+    }
+}
+</script>
+
+</body>
+</html>
